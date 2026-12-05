@@ -1,5 +1,7 @@
 # `qc-code-lp`: Lean 4 Pure-Kernel Delsarte-Krawtchouk LP & Orbit-Divisibility Certificates for Binary 2-Quasi-Cyclic Codes
 
+[[https://zenodo.org/badge/DOI/10.5281/zenodo.24876310.svg]](https://doi.org/10.5281/zenodo.24876310)
+
 Lean 4.37.0-rc1 pure-kernel formalization of binary Krawtchouk polynomials, the binary MacWilliams transform, and exact integer Farkas refutation certificates for binary 2-quasi-cyclic codes (the underlying code family of NIST's code-based post-quantum backup standard HQC).
 
 Every theorem in this repository is verified directly inside the Lean 4 kernel with **zero `sorry`**, **zero `native_decide`**, **zero custom `axiom`**, and dependencies strictly limited to the standard axioms `[propext, Classical.choice, Quot.sound]`.
