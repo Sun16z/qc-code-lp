@@ -1,0 +1,8 @@
+.lake/
+.venv/
+.venv_agent/
+__pycache__/
+*.pyc
+scripts/*.py
+search/
+.DS_Store

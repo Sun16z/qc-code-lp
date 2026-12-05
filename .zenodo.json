@@ -1,0 +1,22 @@
+{
+  "title": "qc-code-lp: Lean 4 Pure-Kernel Delsarte-Krawtchouk LP and Orbit-Divisibility Certificates for Binary 2-Quasi-Cyclic Codes",
+  "description": "Lean 4.37.0-rc1 pure-kernel formalization (zero sorry, zero native_decide, standard axioms [propext, Classical.choice, Quot.sound]) of binary Krawtchouk polynomials, their three-term integer recurrence, the MacWilliams transform, and 2-quasi-cyclic orbit-divisibility Farkas refutation certificates up to block length N = 118 (n = 13, 29, 37, 53, 59), demonstrating strict power-of-2 upper-bound tightening over standard Delsarte LP.",
+  "creators": [
+    {
+      "name": "Hsieh, Chi-Hsien"
+    }
+  ],
+  "keywords": [
+    "Quasi-Cyclic Codes",
+    "Code-Based Cryptography",
+    "Post-Quantum Cryptography",
+    "HQC",
+    "Lean 4",
+    "Formal Verification",
+    "Delsarte Linear Programming Bound",
+    "Krawtchouk Polynomials",
+    "Farkas Certificate"
+  ],
+  "upload_type": "software",
+  "access_right": "open"
+}
