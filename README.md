@@ -6,15 +6,21 @@ Lean 4.37.0-rc1 pure-kernel formalization of binary Krawtchouk polynomials, the 
 
 Every theorem in this repository is verified directly inside the Lean 4 kernel with **zero `sorry`**, **zero `native_decide`**, **zero custom `axiom`**, and dependencies strictly limited to the standard axioms `[propext, Classical.choice, Quot.sound]`.
 
-## Key Contributions
+## Key Contributions (`v1.1.0`)
 
 1. **Pure-Kernel Binary Delsarte-Krawtchouk Core (`QcCodeLp/BinaryLpCore.lean`)**:
    - Defines exact integer binary Krawtchouk polynomials `krawtchouk2Int`, their fast structural-recursion evaluator `krawtchouk2Fast` (with equivalence proof `krawtchouk2Fast_eq`), and proves the three-term integer recurrence `krawtchouk2Int_recurrence` via `Polynomial ℤ` ODEs.
-   - Formalizes `QuasiCyclic2System n K d`, encoding standard Delsarte-MacWilliams nonnegativity together with the 2-quasi-cyclic orbit divisibility constraint $n \mid A_w$ for all non-trivial weights $w \notin \{0, n, 2n\}$ (applicable when $n$ is an odd prime with $\mathrm{ord}_n(2) = n - 1$).
+   - Formalizes `QuasiCyclic2System n K d`, encoding standard Delsarte-MacWilliams nonnegativity together with the 2-quasi-cyclic orbit divisibility constraint $n \mid A_w$ for all non-trivial weights $w \notin \{0, n, 2n\}$.
    - Proves the pure-kernel orbit-elimination lemma `qc_weight_eq_zero_of_farkas` (certifying $A_u < n \implies A_u = 0$) and the universal Farkas refutation theorem `false_of_qc_farkas_cert` using a pure-`Bool` range checker `checkZeroRange`.
 
-2. **Isolated Pure-Kernel Distance Certificates (up to Block Length $N = 118$)**:
-   Each high-dimensional certificate lives in an isolated Lean module so verification stays modular and memory-safe. On all five non-baseline instances below, the standard binary Delsarte LP allows a code of size $2^K$, whereas iterative quasi-cyclic orbit elimination strictly crosses $2^K$ and refutes existence inside the Lean 4 kernel:
+2. **Non-Vacuous Primal-Dual LP Separation (`QcCodeLp/QcCertN23.lean`, added in `v1.1.0`)**:
+   At **$(n, N, K, d) = (23, 46, 11, 19)$**, the parameter tuple passes both Burnside orbit-counting congruence ($2^{11} = 2048 \equiv 1 \pmod{23}$) and the linear $\mathbb{F}_2[X]/(X^{23}-1)$-module dimension constraint ($\mathrm{ord}_{23}(2) = 11 \mid K$):
+   - **`n23_K11_nonvacuous_congruence`**: Certifies $2^{11} \equiv 1 \pmod{23}$ and $\mathrm{ord}_{23}(2) = 11$.
+   - **`std_lp_primal_feasible_n23_K11_d19`**: Certifies an explicit exact rational primal feasible solution to the standard binary Delsarte LP at $(N = 46, d = 19)$ with total mass $2293.0107 > 2^{11} = 2048$, proving standard Delsarte LP cannot rule out $(46, 11, 19)$.
+   - **`qc_n23_K11_d19_false`**: Certifies via 7 exact integer Farkas orbit eliminations and a final refutation certificate that adding $23 \mid A_w$ drops the LP bound to $1886.65 < 2048$, proving `QuasiCyclic2System 23 11 19 → False`.
+
+3. **Legacy `v1.0.0` Stress-Test Modules & Clarification Note**:
+   For prime half-length $n$, simultaneous cyclic shifts have only 4 fixed codewords, so any shift-invariant binary code satisfies $|C| \bmod n \in \{0, 1, 2, 3, 4\}$. In the six earlier `v1.0.0` instances below, $2^K \bmod n$ evaluates to $7, 18, 24, 34, 35, 40$ respectively, which already excludes those $(n, K)$ pairs by orbit-counting congruence alone without requiring distance $d$. Those modules remain sound Lean 4 theorems and are kept for backwards compatibility and high-dimensional ($N = 118$) exact integer kernel stress-testing, while `QcCertN23` (`n = 23, K = 11, d = 19`) provides the genuine non-vacuous primal-dual LP separation.
 
 | Module | Theorem | $(n, N, K, d)$ | Standard LP $\max M$ | QC Orbit Eliminations | Certified Result |
 | :--- | :--- | :---: | :---: | :---: | :--- |
