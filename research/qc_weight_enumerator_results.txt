@@ -1,0 +1,8 @@
+Executed with JavaScript in the research session, 2026-12-09.
+{"p":3,"eps":0,"codes":3,"words":24,"hist":{"3":3},"bounds":[{"t":1,"bad":0,"upper":0},{"t":2,"bad":0,"upper":0}]}
+{"p":3,"eps":1,"codes":3,"words":24,"hist":{"2":3},"bounds":[{"t":1,"bad":0,"upper":0}]}
+{"p":5,"eps":0,"codes":15,"words":480,"hist":{"3":10,"4":5},"bounds":[{"t":1,"bad":0,"upper":0},{"t":2,"bad":0,"upper":0},{"t":3,"bad":10,"upper":10}]}
+{"p":5,"eps":1,"codes":15,"words":480,"hist":{"2":5,"4":10},"bounds":[{"t":1,"bad":0,"upper":0},{"t":2,"bad":5,"upper":5},{"t":3,"bad":5,"upper":5}]}
+{"p":11,"eps":0,"codes":1023,"words":2095104,"hist":{"3":55,"4":176,"5":660,"6":110,"7":22},"bounds":[{"t":1,"bad":0,"upper":0},{"t":2,"bad":0,"upper":0},{"t":3,"bad":55,"upper":55},{"t":4,"bad":231,"upper":330}]}
+{"p":11,"eps":1,"codes":1023,"words":2095104,"hist":{"2":11,"4":440,"6":572},"bounds":[{"t":1,"bad":0,"upper":0},{"t":2,"bad":11,"upper":11},{"t":3,"bad":11,"upper":11},{"t":4,"bad":451,"upper":616},{"t":5,"bad":451,"upper":616}]}
+PASS: all per-code orbit, symmetry, parity, ensemble and distance-bound assertions.
