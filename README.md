@@ -1,6 +1,8 @@
 # `qc-code-lp`: Lean 4 Pure-Kernel Delsarte-Krawtchouk LP & Orbit-Divisibility Certificates for Binary 2-Quasi-Cyclic Codes
 
-[[https://zenodo.org/badge/DOI/10.5281/zenodo.24876310.svg]](https://doi.org/10.5281/zenodo.24876310)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24876310.svg)](https://doi.org/10.5281/zenodo.24876310)
+
+**TL;DR:** Kernel-checked Delsarte–Krawtchouk LP bounds for binary 2-quasi-cyclic codes, certified by exact integer Farkas refutations — zero `sorry`, zero `native_decide`, zero custom axioms.
 
 Lean 4.37.0-rc1 pure-kernel formalization of binary Krawtchouk polynomials, the binary MacWilliams transform, and exact integer Farkas refutation certificates for binary 2-quasi-cyclic codes (the underlying code family of NIST's code-based post-quantum backup standard HQC).
 
@@ -41,3 +43,11 @@ bash scripts/audit.sh
 ```
 
 This runs the static forbidden-keyword scan (`sorry`, `native_decide`, `axiom`, `admit`), builds `QcCodeLp` (all modules), and executes `QcCodeLp/CheckAxioms.lean` to confirm every theorem depends strictly on `[propext, Classical.choice, Quot.sound]`.
+
+## How to cite
+
+Chi Hsien Hsieh. *Lean 4 Pure-Kernel Delsarte-Krawtchouk LP & Orbit-Divisibility Certificates for Binary 2-Quasi-Cyclic Codes*. Zenodo. [doi:10.5281/zenodo.24876310](https://doi.org/10.5281/zenodo.24876310)
+
+## License
+
+Apache License 2.0. See `LICENSE` for details.
