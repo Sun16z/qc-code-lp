@@ -3,7 +3,8 @@
   "description": "Lean 4.37.0-rc1 pure-kernel formalization (zero sorry, zero native_decide, standard axioms [propext, Classical.choice, Quot.sound]) of binary Krawtchouk polynomials, their three-term integer recurrence, the MacWilliams transform, and 2-quasi-cyclic orbit-divisibility Farkas refutation certificates up to block length N = 118 (n = 13, 29, 37, 53, 59), demonstrating strict power-of-2 upper-bound tightening over standard Delsarte LP.",
   "creators": [
     {
-      "name": "Hsieh, Chi-Hsien"
+      "name": "Hsieh, Chi Hsien",
+      "orcid": "0009-0008-2077-3920"
     }
   ],
   "keywords": [
